@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For kyoresu · Always</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(145deg, #fbdee9 0%, #fccfdc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      padding: 1rem;
+      overflow-x: hidden;
+    }
+
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      max-width: 850px;
+      width: 100%;
+      cursor: pointer;
+      filter: drop-shadow(0 25px 25px #f7a3bb);
+      z-index: 1;
+      transition: transform 0.3s;
+    }
+
+    .envelope {
+      background: linear-gradient(145deg, #ffd9d2, #ffcbc4);
+      border-radius: 45px 45px 30px 30px;
+      box-shadow: 0 18px 0 #ce7d96, 0 0 0 4px #fff9f7 inset;
+      padding: 2rem 1.5rem;
+      position: relative;
+      border: 4px solid #fff6f2;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: -38px;
+      left: 10%;
+      width: 80%;
+      height: 68px;
+      background: linear-gradient(145deg, #ffcbc4, #ffb8b0);
+      border-radius: 70px 70px 30px 30px;
+      box-shadow: 0 -10px 0 #ce7d96;
+      border: 4px solid #fff8f5;
+      clip-path: polygon(0% 0%, 100% 0%, 88% 100%, 12% 100%);
+      transition: top 0.4s ease-in-out;
+      z-index: 5;
+    }
+
+    .envelope.open::before { top: -70px; }
+
+    .flap-heart {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.5rem;
+      z-index: 10;
+      transition: top 0.4s;
+    }
+
+    .envelope.open .flap-heart { top: -55px; }
+
+    .flower-inside {
+      background: #fffcf9;
+      border-radius: 40px 20px 40px 20px;
+      padding: 1.5rem;
+      transition: opacity 0.4s, transform 0.4s;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .envelope:not(.open) .flower-inside {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    /* Photo Gallery */
+    .photo-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+
+    .photo-frame {
+      width: 100%;
+      background: white;
+      border: 8px solid white;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .message-box {
+      background: #fff9f5;
+      border: 4px solid #ffc2cf;
+      border-radius: 30px 10px 30px 10px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 8px 0 #f7aec4;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .message-box p {
+      font-size: 1.15rem;
+      color: #a13557;
+      font-family: 'Georgia', serif;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .signature {
+      display: block;
+      margin-top: 20px;
+      text-align: right;
+      font-style: italic;
+      font-weight: bold;
+    }
+
+    .footer-names {
+      color: #ce7d96;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 10px 0;
+      line-height: 1.5;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="envelope" id="envelope">
+      <div class="flap-heart">🌸❤️🌸</div>
+      
+      <div class="flower-inside">
+        <div class="photo-gallery">
+          <div class="photo-frame"><img src="IMG_20260214_182350.jpg" alt="Memory 1"></div>
+          <div class="photo-frame"><img src="IMG_20260214_182401.jpg" alt="Memory 2"></div>
+          <div class="photo-frame"><img src="IMG_20260214_182324.jpg" alt="Memory 3"></div>
+        </div>
+
+        <div class="message-box">
+          <p>
+            Wassup, Paduka-chan~ mhuehehehehehe<br><br>
+            You really gave me a hard time with this 😭 Yk, I don’t know how to code ughhh but after about 2-3 hours, I finally got this to work! (pls be proud)<br><br>
+            I just wanted to say thank you for being so good to me, even when I was a handful sometimes hehehe =w= I’m so glad I met you.<br><br>
+            And... tangina, should I even say this? 😭 I feel like I’m going to get in trouble, but remember when you said, "I can love someone, but I don't know what it’s like to be loved"?<br><br>
+            You’re too fucking dense, yk that? BWHAHAHAH<br><br>
+            I liked you back then. I really did. Tangina mo kasi, bro 😭 It actually hurt so much hearing you talk about how you still liked your ex. All my notes back then were aimed at you. Did you notice how I posted so many Close Friends stories? Lol, those were all for you to notice,,, oh well<br><br>
+            BUT Hehehe, that’s all in the past now. I can proudly say I’ve officially gotten over my silly puppy crush. Even though I don’t like you romantically anymore, I really do love you platonically. You’re honestly like an older brother to me now T-T (dont go bald hahahaha)<br><br>
+            So, don’t ever question if anyone loves you, because I do^^<br><br>
+            Mhuamhuasss,<br><br>
+            <span class="signature">Your bestttt sister,<br>kimchii</span>
+          </p>
+        </div>
+        
+        <div class="footer-names">
+          From: kimchiiii 👾<br>
+          To: kyoresu
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Always.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const pCanvas = document.getElementById('particleCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Flower {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * pCanvas.width;
+        this.y = -20;
+        this.size = Math.random() * 8 + 4;
+        this.speed = Math.random() * 1 + 0.4;
+        this.angle = Math.random() * 6;
+        this.spin = Math.random() * 0.02 - 0.01;
+      }
+      update() {
+        this.y += this.speed;
+        this.angle += this.spin;
+        if (this.y > pCanvas.height) this.reset();
+      }
+      draw() {
+        pCtx.save();
+        pCtx.translate(this.x, this.y);
+        pCtx.rotate(this.angle);
+        pCtx.fillStyle = '#ffc1e3'; 
+        for(let i=0; i<5; i++) {
+          pCtx.rotate(Math.PI/2.5);
+          pCtx.beginPath();
+          pCtx.ellipse(0, 0, this.size, this.size/2, 0, 0, Math.PI*2);
+          pCtx.fill();
+        }
+        pCtx.restore();
+      }
+    }
+
+    for(let i=0; i<35; i++) particles.push(new Flower());
+
+    function animate() {
+      pCtx.clearRect(0,0, pCanvas.width, pCanvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const envelope = document.getElementById('envelope');
+    const wrapper = document.getElementById('envelopeWrapper');
+    const audio = document.getElementById('bgMusic');
+
+    wrapper.addEventListener('click', () => {
+      const isOpen = envelope.classList.toggle('open');
+      if (isOpen) {
+        audio.play().catch(e => console.log("Audio play allowed after click."));
+      } else {
+        audio.pause();
+      }
+    });
+  </script>
+</body>
+                                                     </html>
+                                                     
